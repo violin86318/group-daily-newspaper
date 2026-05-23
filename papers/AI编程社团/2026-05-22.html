@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI编程社团日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 实操干货 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* Insights (实操干货) */
+.insights-strip {
+  grid-column: 1 / -1;
+  padding: 12px 12px 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 8px;
+}
+.insight-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.insight-item:last-child { border-bottom: none; }
+.insight-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.insight-title::before {
+  content: '干货 ';
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 400;
+}
+.insight-detail {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.7;
+}
+.insight-source {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">AI编程社团日报</div>
+      <div class="masthead-sub">AI编程社团 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        AI编程社团群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-26160</span>
+    <span>160 条消息 · 26 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  
+  <div class="headline-kicker">HEADLINE · 09:54 → 13:59 主线报道</div>
+  <div class="headline-title">从模型狂欢到微信封号，AI打工人的猫鼠游戏</div>
+  <div class="headline-body"><p>当群友还沉浸在 GLM-5.1 极速生成的狂欢中，微信最新版的全局扫描犹如一盆冷水当头浇下。今天的社团经历了一场真实的「猫鼠游戏」：一边是用 AI 强势攻克跨境电商接口、实现自动化生成 PPT 的技术突围，另一边则是群友亲历微信封号、连夜寻找旧版本回滚的平台围剿。这不仅是工具的升级，更是 AI 探索者与封闭生态的正面交锋。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@汤圆</span><span class="cast-item">@鱼大-企业 AI 教练<span class="c-tag">规则破壁者</span></span><span class="cast-item">@Super黄（沉迷AI编程）<span class="c-tag">预警布道师</span></span><span class="cast-item">@陈峥嵘</span><span class="cast-item">@汪<span class="c-tag">血泪排雷兵</span></span><span class="cast-item">@NotNull<span class="c-tag">体验重塑者</span></span><span class="cast-item">@岳麓</span><span class="cast-item">@斜杠小青年-</span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">09:54</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">跨境AI破局</div>
+  <div class="b-story">跨境电商的 UI 自动化向来是个深坑，鱼大却用一个重磅消息打破了群里的平静：团队正式拿下了 Temu 的 ISV 服务商资质。这意味着过去受制于平台界面规则、维护成本极高的 RPA 流程，现在可以直接通过底层接口解决。这个突破瞬间点燃了群友对 AI 选品与打法的实操讨论，也拉开了今天「AI 落地实战」的序幕。</div>
+  <div class="b-cast">汤圆 · 鱼大-企业 AI 教练</div>
+  <div class="b-quote">
+  「解决思路是，我们拿下了temu的isv服务商。」
+  <div class="q-who">— 鱼大-企业 AI 教练 · 09:54</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">10:48</span>
+    <span class="b-badge">实证</span>
+  </div>
+  <div class="b-title">极速模型的震撼</div>
+  <div class="b-story">随后 Super黄 甩出了用 GLM-5.1 HighSpeed 制作的选题雷达，将讨论焦点拉回大模型的真实算力上。HighSpeed 极致的生成速度让习惯于等待的开发者感到了“连喘息时间都没有”的压迫感，但也引出了对模型成本的担忧。大家清醒地认识到，如果不把 Coding plan 包含进去，极速带来的高昂 API 费用将像流水一样吞噬利润。</div>
+  <div class="b-cast">Super黄（沉迷AI编程） · 陈峥嵘</div>
+  <div class="b-quote">
+  「就是以前用cloud，你还能够喘口气。现在真的是……」
+  <div class="q-who">— Super黄（沉迷AI编程） · 10:48</div>
+</div><div class="b-quote">
+  「第二天起床房子都是智谱的」
+  <div class="q-who">— 陈峥嵘 · 10:48</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">11:26</span>
+    <span class="b-badge">激化</span>
+  </div>
+  <div class="b-title">微信升级封号危机</div>
+  <div class="b-story">技术狂欢很快撞上了平台的高墙。在探讨微信自动回复 Agent 时，群内爆出微信最新版正在进行全局文件扫描的重磅消息。群友汪现身说法，证实自己升级后仅仅使用了 wxcli 读取消息，第二天早上就遭遇了微信被强制下线的处理。恐慌情绪迅速蔓延，一场关于“如何回退旧版本”的自救行动在群里展开，基于 pygui 模拟点击的防封过检方案成了刚需。</div>
+  <div class="b-cast">汪 · Super黄（沉迷AI编程）</div>
+  <div class="b-quote">
+  「升级后，第二天早上微信就被强制下线。」
+  <div class="q-who">— 汪 · 11:26</div>
+</div><div class="b-quote">
+  「啥原理 微信直接扫硬盘？」
+  <div class="q-who">— 闫浩南 · 11:26</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">12:50</span>
+    <span class="b-badge">落地</span>
+  </div>
+  <div class="b-title">可视化PPT工具破局</div>
+  <div class="b-story">在微信封号的焦虑中，NotNull 用一份极具视觉冲击力的 PPT 生成 Skill 重新拉回了创造的节奏。他展示了如何结合女娲 skill 和 baoyu-url-to-markdown 能力，将文章链接直接转化为带可视化预览的 HTML 幻灯片。这不仅是对“盲盒式”提示词输出的降维打击，更证明了即使在恶劣的平台环境下，AI 的生产力进化依然在疯狂迭代。</div>
+  <div class="b-cast">NotNull · 岳麓</div>
+  <div class="b-quote">
+  「一共预制了11个风格，可以可视化预览风格，选中后再生成ppt。」
+  <div class="q-who">— NotNull · 12:50</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">13:59</span>
+    <span class="b-badge">收束</span>
+  </div>
+  <div class="b-title">杭州搞钱氛围与落地</div>
+  <div class="b-story">随着夜幕降临，群内的注意力从硬核的代码防封转向了商业生态的探讨。鱼大分享了在杭州校友会出摊的感受：上海校友聊娃读书，而杭州校友满桌 VC 投行，全在聊生意与并购。这与斜杠小青年的小程序正式过审、黄叔开启内容直播形成了奇妙呼应。一天的折腾最终汇聚成了一个共识：无论工具如何迭代、平台如何封锁，最终都要落地到真实的商业变现中去。</div>
+  <div class="b-cast">鱼大-企业 AI 教练 · 斜杠小青年-</div>
+  <div class="b-quote">
+  「杭州校友会昨天小聚，半个桌子的vc 投行，聊的全是生意，投资，并购。」
+  <div class="q-who">— 鱼大-企业 AI 教练 · 13:59</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">微信封号避险</div>
+        <div class="topic-summary">微信新版全局扫描导致自动化工具用户被封，群友紧急回退旧版本并调整架构。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">AI商业生态化</div>
+        <div class="topic-summary">从拿下 Temu 接口到小程序过审上线，AI 探索正从个人玩票走向真实的商业变现。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">鱼大-企业 AI 教练</span>
+        <span class="hl-tag">规则破壁者</span>
+        <span class="hl-desc">拿下 Temu ISV 资质，打破跨境电商自动化壁垒</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">Super黄（沉迷AI编程）</span>
+        <span class="hl-tag">预警布道师</span>
+        <span class="hl-desc">引荐极速模型并拉响微信全局扫描封号警报</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">NotNull</span>
+        <span class="hl-tag">体验重塑者</span>
+        <span class="hl-desc">开源可视化 PPT skill，终结盲盒式提示词输出</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">汪</span>
+        <span class="hl-tag">血泪排雷兵</span>
+        <span class="hl-desc">以身试法证实微信新版封杀 cli 导致下线</span>
+      </div>
+    </div>
+  </div>
+  <div class="insights-strip">
+    <div class="sec-head">实操干货 · INSIGHTS</div>
+    <div class="insight-item">
+      <div class="insight-title">微信防封与自动化操作指南</div>
+      <div class="insight-detail">微信最新版本（含 4.1.9.58 及以上）加入了全局文件扫描机制，极易检测到自动化工具导致封号。需立刻关闭微信自动升级；若已升级，前往 GitHub 下载历史低版本覆盖安装。自动化方案上，弃用 wxcli，改用 wechat-cli，且在发送消息环节不要直接调接口，改用 pygui 进行 UI 模拟点击，配合延迟策略绕过检测。</div>
+      <div class="insight-source">— Super黄（沉迷AI编程）</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">大模型高性价比 API 中转选择</div>
+      <div class="insight-detail">针对 image-2 等需要高频调用图片生成的场景，目前市面上的 API 中转选择包括：官方直连（价格无优势但最稳）、云雾中转站（目前正在用）。如果用量较大，建议多平台对比中转站的优惠补贴政策。</div>
+      <div class="insight-source">— 李鸿成</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">长文转可视化 PPT 工作流</div>
+      <div class="insight-detail">工具链：baoyu-url-to-markdown（将链接/文本转md） + 女娲 skill + 自研 PPT skill。支持读取文本、链接输入，内置 11 种可视化预制风格，可在生成前预览风格。目前仅支持纯文字生成，单次生成+审查修改耗时约 10-15 分钟，产出为 HTML 格式幻灯片。</div>
+      <div class="insight-source">— NotNull</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">单人创业主体选择与补贴政策</div>
+      <div class="insight-detail">个体户承担无限责任适合短期小本生意；一人有限公司承担有限责任，适合长期规划。特别建议考虑两人公司，可申请 OPC（一人公司带动一人就业）的相关政策，能获取所在城市的无息贷款、免租入住及直接资金补贴。</div>
+      <div class="insight-source">— 春天</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">160</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">26</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">3782</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">5</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">4</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">2</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">如何回退微信版本并配置安全自动化策略</div>
+        <div class="sop-steps">→ 关闭微信 PC 端的自动下载与自动升级设置<br>→ 前往 GitHub 搜索并下载历史安装包（如 4.1.5.240 等较低版本）<br>→ 卸载当前新版微信，覆盖安装下载的历史版本<br>→ 安装 wechat-cli（参照群内分享的安装指南 PDF），切勿使用 wxcli<br>→ 在需要发送消息的代码节点，弃用直接发送指令，改用 pygui 库模拟鼠标键盘操作</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-title">如何通过大模型 Skill 实现长文转可视化 PPT</div>
+        <div class="sop-steps">→ 使用 baoyu-url-to-markdown 能力将目标文章链接抓取并转化为 Markdown 纯文本<br>→ 将文本输入给大模型，调用自研的 PPT 生成 Skill（可参考NotNull开源版本）<br>→ 在 Skill 提示词中约束先进行内容分段，再进行可视化风格预览<br>→ 从预制的 11 种 HTML 风格模板中选择一个合适的<br>→ 确认后运行最终生成命令，等待 10-15 分钟，审查生成的 HTML 幻灯片并进行微调</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">image-2 的 API 用的是哪个中转站的啊，有没有优惠点的平台？</div>
+        <div class="qa-a">— 李鸿成：我目前用的是云雾的，后期用的可能比较多想找个优惠的。</div><div class="qa-a">— Jason：用官方的。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">一人创业做点小生意，个体户和一人公司哪个坑少？</div>
+        <div class="qa-a">— 春天：做小本短期生意选个体户更省心，做长期规划的单人创业，一人公司反而更合适。没有最坑的主体，只有不匹配自身需求的选择。</div><div class="qa-a">— 小瓶子：两人的公司可以申请opc的一些补贴，就是一人公司带动一人就业，可以查下相关的自己所在城市的政策。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「没有“最坑”的主体，只有不匹配自身需求的选择。」</div>
+    <div class="footer-attr">— 春天</div>
+  </div>
+  <div class="colophon">
+    AI编程社团 · 2026年05月22日 · 09:54 → 23:29<br>
+    今日 5 条主线 · 160 条消息 · 26 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>

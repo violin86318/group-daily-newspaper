@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>越越工作流日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 实操干货 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* Insights (实操干货) */
+.insights-strip {
+  grid-column: 1 / -1;
+  padding: 12px 12px 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 8px;
+}
+.insight-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.insight-item:last-child { border-bottom: none; }
+.insight-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.insight-title::before {
+  content: '干货 ';
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 400;
+}
+.insight-detail {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.7;
+}
+.insight-source {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">越越工作流日报</div>
+      <div class="masthead-sub">越越工作流 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        越越工作流群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-1052</span>
+    <span>52 条消息 · 10 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  
+  <div class="headline-kicker">HEADLINE · 06:09 → 15:36 主线报道</div>
+  <div class="headline-title">周日直播生变，越越发红包并官宣OB新工具</div>
+  <div class="headline-body"><p>清晨的资源分享在午后的行程邀约中持续发酵。群友对“AI降智”的怀疑最终被证明是新建窗口默认切回普通模式的乌龙。随着越越发现周日直播撞期婚礼，一波红包致歉雨后，顺势揭晓了刚打磨成型的 Obsidian 自动化工具，将群内气氛从拼手速推向对新生产力的期待。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@越越｜致力于工作流研究<span class="c-tag">工作流发动机</span></span><span class="cast-item">@斐<span class="c-tag">排雷先锋</span></span><span class="cast-item">@破局AI视频&绘画志愿者-萧炎</span><span class="cast-item">@Timeless° 肥_long</span><span class="cast-item">@＃七哥</span><span class="cast-item">@Friday小东头<span class="c-tag">硬件先行者</span></span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">06:09</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">清晨的AI工具包</div>
+  <div class="b-story">清晨六点，群聊在一条抖音教程链接中苏醒。越越将从咸鱼淘来的 Codex 核心功能全解析抛入群中，为这一天埋下了专注AI工具与生产力探索的基调。</div>
+  <div class="b-cast">越越｜致力于工作流研究</div>
+  <div class="b-quote">
+  「咸鱼里淘到一个教程」
+  <div class="q-who">— 越越｜致力于工作流研究 · 06:09</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">12:35</span>
+    <span class="b-badge">展开</span>
+  </div>
+  <div class="b-title">直播预告与线下邀约</div>
+  <div class="b-story">午间时分，越越抛出周日直播预告与下周飞往广东的行程。原本安静的群瞬间被激活，群友们纷纷报名线下见面，并开始精准定位具体的城市坐标，试图将线上交流转化为线下获取“好东西”的契机。</div>
+  <div class="b-cast">越越｜致力于工作流研究 · 斐 · 破局AI视频&绘画志愿者-萧炎</div>
+  <div class="b-quote">
+  「下周我还要飞广东，有约的吗，我线下给好东西」
+  <div class="q-who">— 越越｜致力于工作流研究 · 12:35</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">15:24</span>
+    <span class="b-badge">实证</span>
+  </div>
+  <div class="b-title">AI降智的虚惊一场</div>
+  <div class="b-story">下午群内对“AI降智”现象的敏锐感知引发了关于AI是否在暗中偷换概念的猜测。但仅仅几分钟后，真相浮出水面：这并非模型本身变异，而是新建窗口时系统默认切回了普通模式。这场虚惊不仅打破了AI玄学，更为大家排除了一个日常使用中的隐蔽大坑。</div>
+  <div class="b-cast">斐 · Timeless° 肥_long</div>
+  <div class="b-quote">
+  「我擦，原来是开了新窗口他自己换成普通模式了」
+  <div class="q-who">— 斐 · 15:24</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">15:33</span>
+    <span class="b-badge">转折</span>
+  </div>
+  <div class="b-title">直播撞期与红包致歉</div>
+  <div class="b-story">群内的平静被越越一句“搞错了”打破。原定的周日直播因撞上婚礼而被迫取消，为了弥补群友的期待，越越立刻撒出微信红包。群内一秒进入拼手速的狂欢，甚至有人因为工作太认真没抢到红包而扼腕叹息。</div>
+  <div class="b-cast">越越｜致力于工作流研究 · 斐 · ＃七哥</div>
+  <div class="b-quote">
+  「搞错了，我周日要参加婚礼」
+  <div class="q-who">— 越越｜致力于工作流研究 · 15:33</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">15:36</span>
+    <span class="b-badge">落地</span>
+  </div>
+  <div class="b-title">Obsidian自动化工具预热</div>
+  <div class="b-story">红包雨的余热未散，越越顺势抛出了今天的核心产出——一款自研的 Obsidian 自动化生产工具。这条消息瞬间将群友的注意力从抢钱拉回到了生产力工具上，甚至有群友表示早已将 OBS 接入 AI 并装好插件，静候此工具降临，形成了绝佳的需求对接。</div>
+  <div class="b-cast">越越｜致力于工作流研究 · Friday小东头</div>
+  <div class="b-quote">
+  「我刚刚才把OBS加AI接进去，然后把插件装好，等待越总的工具。」
+  <div class="q-who">— Friday小东头 · 15:36</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">周日直播延期</div>
+        <div class="topic-summary">因越越周日需参加婚礼，原定当晚的直播取消，已发红包补偿。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">线下聚会邀约</div>
+        <div class="topic-summary">越越下周将前往广深，六月前往成都，群友已开启线下预约模式。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">AI降智避坑</div>
+        <div class="topic-summary">新建对话窗口可能默认切回普通模型，导致感觉AI变笨。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">越越｜致力于工作流研究</span>
+        <span class="hl-tag">工作流发动机</span>
+        <span class="hl-desc">分享教程、发红包致歉并重磅预告Obsidian自动化工具</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">斐</span>
+        <span class="hl-tag">排雷先锋</span>
+        <span class="hl-desc">敏锐察觉AI降智并查明是新窗口模式切换的隐蔽大坑</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">Friday小东头</span>
+        <span class="hl-tag">硬件先行者</span>
+        <span class="hl-desc">提前部署OBS与AI插件，静静等待新工具的发布闭环</span>
+      </div>
+    </div>
+  </div>
+  <div class="insights-strip">
+    <div class="sec-head">实操干货 · INSIGHTS</div>
+    <div class="insight-item">
+      <div class="insight-title">AI“降智”的隐蔽坑点</div>
+      <div class="insight-detail">在使用大模型时，如果感觉模型突然“变笨”或失去原有能力，大概率是因为新建了聊天窗口后，系统默认回退到了普通模式（如 GPT-3.5）。解决方法是手动检查并切换回高级模式（如 GPT-4），而非模型本身发生了退化。</div>
+      <div class="insight-source">— 斐</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">Obsidian 自动化生产工具预告</div>
+      <div class="insight-detail">越越正在开发一款针对 Obsidian 的自动化生产工具，用于提升工作流效率。配合 OBS 接入 AI 的插件使用，有望实现更高效的自动化内容产出。</div>
+      <div class="insight-source">— 越越｜致力于工作流研究</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">52</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">10</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">574</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">5</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">3</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">2</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">如何排查大模型“降智”现象</div>
+        <div class="sop-steps">→ 当察觉 AI 回答质量下降、能力减弱时，停止向当前窗口输入复杂提示词<br>→ 检查当前聊天窗口的顶部或侧边栏模型切换选项<br>→ 确认是否因为新建窗口导致模型自动重置为默认的普通模式（如 GPT-3.5）<br>→ 手动将其切换回高级模型（如 GPT-4），验证能力是否恢复</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">下周去广东哪里？</div>
+        <div class="qa-a">— 越越｜致力于工作流研究：广深啊</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">什么时候来成都？</div>
+        <div class="qa-a">— 越越｜致力于工作流研究：六月来</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「我为什么要这么认真工作，就不能多看看群吗？！！？！」</div>
+    <div class="footer-attr">— 斐</div>
+  </div>
+  <div class="colophon">
+    越越工作流 · 2026年05月22日 · 12:30 → 06:09<br>
+    今日 5 条主线 · 52 条消息 · 10 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>

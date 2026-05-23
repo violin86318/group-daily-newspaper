@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刺猬星球会员核心2群日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">刺猬星球会员核心2群日报</div>
+      <div class="masthead-sub">刺猬星球会员核心2群 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        刺猬星球会员核心2群群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-1151348</span>
+    <span>1348 条消息 · 115 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  
+  <div class="headline-kicker">HEADLINE · 14:30 → 17:52 主线报道</div>
+  <div class="headline-title">万字提示词硬刚AI失控：一场夺回生图主导权的战役</div>
+  <div class="headline-body"><p>当AI生图频繁在发型、鞋子左右脚甚至IP审查上“自由发挥”时，群里今天没有退缩。从用超长提示词“忽悠”AI实现局部精准重绘，到硬核拆解多参考图锁定鞋子细节，再到寻找GPT与Codex的最佳协同路径。这一天，是人与AI在控制权上的一次激烈交锋与妥协。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@好好学习<span class="c-tag">提示词架构师</span></span><span class="cast-item">@盖小轮</span><span class="cast-item">@可寒<span class="c-tag">产品攻坚者</span></span><span class="cast-item">@森岛</span><span class="cast-item">@山顶人</span><span class="cast-item">@Kk🐾（滑雪版）<span class="c-tag">生态破壁人</span></span><span class="cast-item">@养只小猫咪</span><span class="cast-item">@CoekLeon</span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">14:30</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">“忽悠”AI的提示词魔法</div>
+  <div class="b-story">面对AI生图容易连带背景和发型一起篡改的顽疾，群友抛出了一份极其详尽的英文提示词，试图通过严格限定“只改局部”来锁定画面。这种近乎繁琐的描述被戏称为“骗AI”，却精准命中了需求，打破了以往换装必换脸的僵局。</div>
+  <div class="b-cast">好好学习 · 盖小轮</div>
+  <div class="b-quote">
+  「你的提示词，怎么有点忽悠AI的感觉。不是那种把谁换上谁的衣服，而是生成一张像XX的图这种感觉。」
+  <div class="q-who">— 盖小轮 · 14:30</div>
+</div><div class="b-quote">
+  「能把问题解决就行了。」
+  <div class="q-who">— 好好学习 · 14:30</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">15:20</span>
+    <span class="b-badge">激化</span>
+  </div>
+  <div class="b-title">硬刚鞋子镜像错乱</div>
+  <div class="b-story">商业产品图的严谨性将控制权之战推向高潮。面对鞋子内外侧频繁被AI默认镜像的绝境，高手直接给出了一套“多参考图指令隔离法”。通过强制模型按顺序只读取特定部位的参考图，彻底封死了AI自由发挥的空间。</div>
+  <div class="b-cast">可寒 · 好好学习</div>
+  <div class="b-quote">
+  「鞋子产品一致性真的很难搞定，总是默认镜像的形态，鞋子内外侧分不清怎么办。」
+  <div class="q-who">— 可寒 · 15:20</div>
+</div><div class="b-quote">
+  「先上传参考图，顺序固定：Reference 1 controls the OUTER SIDE only... Do not swap inner side and outer side.」
+  <div class="q-who">— 好好学习 · 15:20</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">15:27</span>
+    <span class="b-badge">转折</span>
+  </div>
+  <div class="b-title">SD更新与MCN避坑</div>
+  <div class="b-story">Seedance 2.0 Fast版本的热更新带来了更强指令遵循，让饱受控制之苦的群友看到希望。但讨论随即转向行业生态，针对近期涌现的AIGC MCN机构，群内迅速达成共识： MCN不仅抽成算力差价，还可能用天价违约金捆绑创作者，必须保持警惕。</div>
+  <div class="b-cast">森岛 · 山顶人 · Kk🐾（滑雪版）</div>
+  <div class="b-quote">
+  「打死不签MCN，合同你仔细看，心眼子一堆，一来就是50w违约金。」
+  <div class="q-who">— 山顶人 · 15:27</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">17:02</span>
+    <span class="b-badge">落地</span>
+  </div>
+  <div class="b-title">GPT与Codex的拆车打法</div>
+  <div class="b-story">理论上完美的提示词，在工具端却遭遇了执行瓶颈。面对Codex生图极慢且易卡的现状，群友通过实操摸索出了一条折中路径：利用GPT负责创意生图，Codex专门执行复杂Skill，并靠关闭特定网络设置来优化速度，完成了工具链的最终拼图。</div>
+  <div class="b-cast">好好学习 · Kk🐾（滑雪版） · 养只小猫咪</div>
+  <div class="b-quote">
+  「现在唯一办法只有一个了，我必须得两个平台拆着用：GPT用作生图，Codex执行skill。」
+  <div class="q-who">— 好好学习 · 17:02</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">17:52</span>
+    <span class="b-badge">收束</span>
+  </div>
+  <div class="b-title">用魔法打败IP审查</div>
+  <div class="b-story">当蜘蛛侠等知名IP触碰了AI的审查红线时，人类的智慧再次发挥了作用。既然直接提示词会被拦截，那就通过给图片改名、挡脸或生成草图等方式“蒙蔽”AI，一场关于如何突破系统限制的智斗为今日的技术狂欢画上了句号。</div>
+  <div class="b-cast">CoekLeon · 山顶人 · 好好学习</div>
+  <div class="b-quote">
+  「提示词里面不要写蜘蛛侠，图片的名称也不可以。你就给图片，但名称用其他的欺骗他。」
+  <div class="q-who">— 山顶人 · 17:52</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">极致控图指令</div>
+        <div class="topic-summary">通过复杂的长文本提示词与多图参考隔离法，强行限制AI生图时的自由发挥，确保产品细节一致。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">AI工具组合拳</div>
+        <div class="topic-summary">在单一模型无法兼顾质量与效率时，拆分使用GPT生图与Codex执行skill成为当前最佳解法。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">好好学习</span>
+        <span class="hl-tag">提示词架构师</span>
+        <span class="hl-desc">产出万字级精准控图提示词，奠定了群内硬核实操基调</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">Kk🐾（滑雪版）</span>
+        <span class="hl-tag">生态破壁人</span>
+        <span class="hl-desc">一针见血指出工具卡顿破解法与MCN机构的底层套路</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">可寒</span>
+        <span class="hl-tag">产品攻坚者</span>
+        <span class="hl-desc">带着极限商业需求入场，逼出了最硬核的鞋子控图方案</span>
+      </div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">1348</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">115</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">103509</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">5</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">3</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">2</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">解决产品图细节错乱（如鞋子镜像）的多参考图隔离法</div>
+        <div class="sop-steps">→ 将产品拆解为6个独立维度（外侧、内侧、鞋头、后跟、鞋底、穿搭）。<br>→ 按严格顺序上传参考图，每张图对应唯一指令（如 Reference 1 controls the OUTER SIDE only）。<br>→ 在总提示词中强行禁止AI的错误习惯（Do not mirror / Do not swap inner side and outer side）。<br>→ 单帧单跑，绝不要求AI一次性生成九宫格 storyboard 带字说明书，避免细节崩坏。</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">如何让AI在局部重绘时（如换裙子褶皱）绝对不改人物脸型和背景？</div>
+        <div class="qa-a">— 好好学习：用极度繁琐的排除法提示词：详细列出要改的部分，然后用大段文字强调 The person should remain the same. Her face, hair, expression... should not be changed. 并且明确禁止引入参考图的无关元素。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Codex生图速度极慢且容易卡住怎么解决？</div>
+        <div class="qa-a">— Kk🐾（滑雪版）：把推荐（reco）关掉，不然他要思考很久。</div><div class="qa-a">— 养只小猫咪：客户端初始流量默认 websocket，在环境变量里设置一下代理即可改善。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「各元素反推拆解之后，就不会有那种给到提示词无从下手的感觉，完全可以根据自己的要求修改。」</div>
+    <div class="footer-attr">— 尘风</div>
+  </div>
+  <div class="colophon">
+    刺猬星球会员核心2群 · 2026年05月22日 · 14:27 → 14:27<br>
+    今日 5 条主线 · 1348 条消息 · 115 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>

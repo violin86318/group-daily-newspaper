@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>翔宇工作流日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 实操干货 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* Insights (实操干货) */
+.insights-strip {
+  grid-column: 1 / -1;
+  padding: 12px 12px 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 8px;
+}
+.insight-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.insight-item:last-child { border-bottom: none; }
+.insight-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.insight-title::before {
+  content: '干货 ';
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 400;
+}
+.insight-detail {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.7;
+}
+.insight-source {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">翔宇工作流日报</div>
+      <div class="masthead-sub">翔宇工作流 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        翔宇工作流群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-551002</span>
+    <span>1002 条消息 · 55 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  
+  <div class="headline-kicker">HEADLINE · 03:39 → 13:53 主线报道</div>
+  <div class="headline-title">极客白嫖与中转跑路：信息差社群的信任折叠</div>
+  <div class="headline-body"><p>凌晨的极客们还在研究如何用日区账号白嫖 AI Token，中午就迎来了中转商跑路的避坑指南。这不仅是一场 AI 工具的尝鲜大会，更是一次关于信任与信息差的实战演练——在真假难辨的 API 市场里，真实的经验和防坑警告成了群里最硬的通货。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@王子轩</span><span class="cast-item">@鸟叔@北京九鸟飞<span class="c-tag">信息差极客</span></span><span class="cast-item">@雷哥🔥Ray<span class="c-tag">行业观察者</span></span><span class="cast-item">@Du.juan</span><span class="cast-item">@贝壳</span><span class="cast-item">@老戴</span><span class="cast-item">@🍎宝哥🍎</span><span class="cast-item">@翔宇工作流<span class="c-tag">信任守门人</span></span><span class="cast-item">@夏洛特</span><span class="cast-item">@洁洁小气鬼<span class="c-tag">前线信使</span></span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">03:39</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">凌晨的AI白嫖狂欢</div>
+  <div class="b-story">凌晨 3 点，群里的极客们尚未入眠，王子轩和鸟叔正沉浸在用特殊方案白嫖 AI 算力的乐趣中。从不断迭代快递相关的小工具到尝试图生视频，他们发现驾驭 AI 就像帝王驭人。这种对 Agent 操控感的追求，构成了今天群里对于 AI 工具讨论热情的起点。</div>
+  <div class="b-cast">王子轩 · 鸟叔@北京九鸟飞</div>
+  <div class="b-quote">
+  「驾驭个助手的感觉，帝王驭人之术。」
+  <div class="q-who">— 王子轩 · 03:39</div>
+</div><div class="b-quote">
+  「驾驭AI可能比驾车还爽」
+  <div class="q-who">— 鸟叔@北京九鸟飞 · 03:39</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">11:52</span>
+    <span class="b-badge">激化</span>
+  </div>
+  <div class="b-title">原生Agent蚕食与中转暗雷</div>
+  <div class="b-story">白天的讨论迅速从工具的魔法变成了工程的现实。随着雷哥指出 Codex 等原生工具正在蚕食传统 Agent 市场，大家发现官方模型依然存在降智问题，而为了省钱使用的中转 API 更是暗雷阵阵。有人吐槽模型变笨，有人遭遇 529 服务宕机，对中转站稳定性的不满开始蔓延。</div>
+  <div class="b-cast">雷哥🔥Ray · Du.juan · 贝壳</div>
+  <div class="b-quote">
+  「最近这一个月有非常明显的倾向，Codex等都是在一步一步的蚕食龙虾这一类agent的市场」
+  <div class="q-who">— 雷哥🔥Ray · 11:52</div>
+</div><div class="b-quote">
+  「说实话官方的模型我都嫌它笨，中转的估计能把我气的把屏幕砸了」
+  <div class="q-who">— 琉璃星语 · 11:52</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">12:51</span>
+    <span class="b-badge">落地</span>
+  </div>
+  <div class="b-title">群主清理跑路中转商</div>
+  <div class="b-story">对中转站的不满终于在某位商家跑路时爆发。多名群友站出来指证群内一位名为“哈哈哈”的中转商服务降智，且在充值百元后直接跑路。群主翔宇迅速介入，在沟通退款无果后，果断将此人踢出群聊，用实际行动捍卫了社群的信任底线，也为这波 API 信任危机踩下了刹车。</div>
+  <div class="b-cast">老戴 · 🍎宝哥🍎 · 翔宇工作流</div>
+  <div class="b-quote">
+  「各位已将哈哈哈移出群组，为百十块钱损失信誉不值得，现在网络世界充值还是小额随用随充。」
+  <div class="q-who">— 翔宇工作流 · 12:51</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">13:25</span>
+    <span class="b-badge">实证</span>
+  </div>
+  <div class="b-title">日区即梦积分实操探讨</div>
+  <div class="b-story">避坑之后，群友的注意力重新回到了“如何正确薅羊毛”上。夏洛特分享了日区即梦积分的福利，但在注册日区 Apple ID 时碰壁。鸟叔和宝哥立刻给出了在修改国家时通过外区 IP 触发“无需绑信用卡”选项的具体解法，将模糊的信息差转化为了所有人可执行的行动指南。</div>
+  <div class="b-cast">夏洛特 · 鸟叔@北京九鸟飞 · 🍎宝哥🍎</div>
+  <div class="b-quote">
+  「这也是一个很有价值的信息差呀，目前还很少人知道」
+  <div class="q-who">— 鸟叔@北京九鸟飞 · 13:25</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">13:53</span>
+    <span class="b-badge">共识</span>
+  </div>
+  <div class="b-title">小道消息群的自我认同</div>
+  <div class="b-story">随着华美银行开户收紧、AWS 账号求购等高价值信息的接连抛出，群友们的讨论水到渠成地汇聚到了群本身的价值上。无论是白嫖攻略还是防坑指南，这种不藏着掖着的高质量信息共享，让大家达成共识：工具终会迭代，但纯粹、真实的信息差交流场才是社群真正的稀缺价值。</div>
+  <div class="b-cast">洁洁小气鬼 · C.- · 天宇</div>
+  <div class="b-quote">
+  「看起来是自动化工作流群，其实是小道消息群。」
+  <div class="q-who">— 鸟叔@北京九鸟飞 · 13:53</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">AI Agent 演进</div>
+        <div class="topic-summary">原生 AI 开发环境正在直接集成 Agent 能力，传统独立 Agent 工具面临市场蚕食。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">羊毛与信息差</div>
+        <div class="topic-summary">通过跨区 Apple ID、特定 IP 访问等手段获取 AI 产品的隐藏高额福利或免费额度。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">翔宇工作流</span>
+        <span class="hl-tag">信任守门人</span>
+        <span class="hl-desc">果断清理跑路中转商，维护社群信息纯洁度</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">鸟叔@北京九鸟飞</span>
+        <span class="hl-tag">信息差极客</span>
+        <span class="hl-desc">贯穿全天的信息节点，从 AI 驾驭到实操薅羊毛</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">雷哥🔥Ray</span>
+        <span class="hl-tag">行业观察者</span>
+        <span class="hl-desc">精准点出 Codex 等原生工具蚕食 Agent 市场的趋势</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">洁洁小气鬼</span>
+        <span class="hl-tag">前线信使</span>
+        <span class="hl-desc">带来华美银行开户收紧的关键时间节点预警</span>
+      </div>
+    </div>
+  </div>
+  <div class="insights-strip">
+    <div class="sec-head">实操干货 · INSIGHTS</div>
+    <div class="insight-item">
+      <div class="insight-title">日区即梦AI积分获取捷径</div>
+      <div class="insight-detail">获取即梦（Dreamina）大额积分（5.5万）需通过日区 Apple Store 购买，网页版无此福利。无需高价购买日区账号，只需将现有国区 Apple ID 转区至日本，且无需绑定信用卡。转区关键操作是在最后支付步骤时挂日本 IP，支付方式会自动出现“None”选项。</div>
+      <div class="insight-source">— 鸟叔@北京九鸟飞</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">Claude API 中转避坑指南</div>
+      <div class="insight-detail">第三方中转 API 存在四大暗雷：模型降智、加价、偷换模型、缓存不命中导致费用畸高。一旦遭遇封号潮，中转站长极易跑路。建议有条件的直接订阅官方服务（Plus 或 Pro），若必须用中转，务必单次小额充值，不要大额囤款。</div>
+      <div class="insight-source">— 琉璃星语</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">华美银行（Velo）开户预警</div>
+      <div class="insight-detail">华美银行开户政策预计 6 月份收紧。目前通过 italkbb 渠道开户，无需存 1500 美元即可免除管理费。政策收紧后，可能只能通过中介开户，需花费 1500-2000 元中介费，且账户需存入 1500 美元才免管理费。有海外资金需求的建议近期抓紧办理。</div>
+      <div class="insight-source">— 洁洁小气鬼</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">1002</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">55</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">18932</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">5</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">4</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">2</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">如何免绑信用卡将 Apple ID 转区至日本以薅羊毛</div>
+        <div class="sop-steps">→ 准备一个未绑定过支付方式的 Apple ID（用邮箱注册，不要填手机号），并在网页端登录 Apple ID 管理页面。<br>→ 在账户设置中找到“国家或地区”选项，选择更改为“日本”。<br>→ 关键步骤：在更改国家并填写支付信息的最后一步，全程挂载日本节点的梯子（IP 必须是日本）。<br>→ 此时支付方式列表中会奇迹般地多出一项“None（无）”，选择该项即可跳过信用卡绑定。<br>→ 地址和电话信息可通过 Google 搜索“Random Japan Address Generator”随机生成填入，保存后即可在 App Store 登录下载区域限定 App。</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">Claude 模型感觉变笨了，或者新开会话也报错 529 怎么办？</div>
+        <div class="qa-a">— 老酒：笨不笨其实和订阅级别相差不大，主要是额度限制。本地使用订阅账号最好用家宽 IP。</div><div class="qa-a">— 琉璃星语：出现这种情况新开会话。中转受到影响的因素有很多，包括降智和频繁不可用。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Mac mini 的收音设备有什么高性价比推荐？</div>
+        <div class="qa-a">— KX  ₿：推荐大疆的收音设备，挺好用且便宜，建议买个一拖二的版本。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「看起来是自动化工作流群，其实是小道消息群。」</div>
+    <div class="footer-attr">— 鸟叔@北京九鸟飞</div>
+  </div>
+  <div class="colophon">
+    翔宇工作流 · 2026年05月22日 · 03:39 → 03:39<br>
+    今日 5 条主线 · 1002 条消息 · 55 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>

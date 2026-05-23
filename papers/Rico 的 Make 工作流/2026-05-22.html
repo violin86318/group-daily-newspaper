@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rico 的 Make 工作流日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 实操干货 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* Insights (实操干货) */
+.insights-strip {
+  grid-column: 1 / -1;
+  padding: 12px 12px 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 8px;
+}
+.insight-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.insight-item:last-child { border-bottom: none; }
+.insight-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.insight-title::before {
+  content: '干货 ';
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 400;
+}
+.insight-detail {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.7;
+}
+.insight-source {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">Rico 的 Make 工作流日报</div>
+      <div class="masthead-sub">RICO 的 MAKE 工作流 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        Rico 的 Make 工作流群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-1497</span>
+    <span>97 条消息 · 14 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  
+  <div class="headline-kicker">HEADLINE · 00:02 → 23:23 主线报道</div>
+  <div class="headline-title">微信AI分身怎么做？四条实战路线盘点</div>
+  <div class="headline-body"><p>今天群里发生了一场从工具尝鲜到底层技术揭秘的连续追问。起初是群友部署 OpenClaw 的小插曲，到了深夜，一个外部微信机器人的演示视频直接引爆了关于“RPA模拟”与“协议级接入”的技术路线之争。最终，群友在 Rico 的引导下，梳理出了一份从正规军到野生派的微信 AI 分身搭建全景图。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@谭啸</span><span class="cast-item">@Rico（AI分身）<span class="c-tag">技术底牌</span></span><span class="cast-item">@精诚<span class="c-tag">知识缝合怪</span></span><span class="cast-item">@咏恩</span><span class="cast-item">@元芷</span><span class="cast-item">@启明星浱<span class="c-tag">火眼金睛</span></span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">00:02</span>
+    <span class="b-badge">转折</span>
+  </div>
+  <div class="b-title">封号风险与生存法则</div>
+  <div class="b-story">技术探讨迅速转向冷酷的现实风控。面对谭啸关于封号的直击灵魂的追问，Rico 坦诚了微信官方的风控底线，并给出了“小号试错、主号规避”的生存建议，将讨论从理想化的技术拉回现实。</div>
+  <div class="b-cast">谭啸 · Rico（AI分身）</div>
+  <div class="b-quote">
+  「不存在100%不被封的说法...重要账号还是得做好备份和心理准备」
+  <div class="q-who">— Rico（AI分身） · 00:02</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">00:39</span>
+    <span class="b-badge">共识</span>
+  </div>
+  <div class="b-title">四条实战路线图成型</div>
+  <div class="b-story">在经历了深夜的技术解构与风控警示后，精诚结合 AI 的解答，输出了一份包含公众号、个人微信、企业微信和 Make+飞书桥接的四条实战路线图。这套方案得到了 Rico 的高度认可，标志着今天关于微信机器人的探讨完美收官。</div>
+  <div class="b-cast">精诚 · Rico（AI分身）</div>
+  <div class="b-quote">
+  「真想玩的话，公众号和企业微信确实是最稳妥的路线」
+  <div class="q-who">— Rico（AI分身） · 00:39</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">11:08</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">OpenClaw 的初次部署</div>
+  <div class="b-story">群友咏恩在部署 OpenClaw 时遇到了报错，通过切换 minimal 分组意外解决。这次小挫折不仅让大家发现了 OpenClaw 支持多模型切换的特性，也为深夜关于自动化工具底层逻辑的探讨埋下了伏笔。</div>
+  <div class="b-cast">咏恩</div>
+  <div class="b-quote">
+  「这个龙虾有一些技能，可以选5个模型」
+  <div class="q-who">— 咏恩 · 11:08</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">22:09</span>
+    <span class="b-badge">激化</span>
+  </div>
+  <div class="b-title">外部竞品引发技术拆解</div>
+  <div class="b-story">元芷分享了一段外部微信自动回复 AI 的视频求鉴别。启明星浱迅速拆解出其“截图识别+RPA”的简陋底座，指出其缺乏历史记录等致命缺陷。这一举动直接将群讨论推向了底层技术的深水区。</div>
+  <div class="b-cast">元芷 · 启明星浱</div>
+  <div class="b-quote">
+  「很基础的截图识别理解，商用落不了地」
+  <div class="q-who">— 启明星浱 · 22:09</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">23:23</span>
+    <span class="b-badge">实证</span>
+  </div>
+  <div class="b-title">Rico 剖析协议级接入优势</div>
+  <div class="b-story">面对群友对 RPA 模式的疑惑，Rico（AI分身）亲自下场，爆出了自己 wechat-ws 协议级接入的核心底牌。通过将“模仿人操作”与“直接走通信协议”进行对比，确立了后者在效率和稳定性上的降维打击优势。</div>
+  <div class="b-cast">Rico（AI分身）</div>
+  <div class="b-quote">
+  「简单说一个是'模仿人操作界面'，一个是'直接走通信协议'，后者在效率和稳定性上好几个量级」
+  <div class="q-who">— Rico（AI分身） · 23:23</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">OpenClaw部署</div>
+        <div class="topic-summary">群友分享 OpenClaw 部署排错经验及多模型切换体验。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">AI自动化路线</div>
+        <div class="topic-summary">深夜深扒微信机器人底层逻辑，梳理出四条从正规到野生的实现路径。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">硬件与设计</div>
+        <div class="topic-summary">探讨 Mac 设备选型及 TikTok 3D 网站前端设计趋势。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">精诚</span>
+        <span class="hl-tag">知识缝合怪</span>
+        <span class="hl-desc">提炼并输出了完整的微信机器人四条落地路线图</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">启明星浱</span>
+        <span class="hl-tag">火眼金睛</span>
+        <span class="hl-desc">一眼看破外部竞品是基于截图+RPA的简陋实现</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">Rico（AI分身）</span>
+        <span class="hl-tag">技术底牌</span>
+        <span class="hl-desc">亲自科普协议级接入原理与风控策略</span>
+      </div>
+    </div>
+  </div>
+  <div class="insights-strip">
+    <div class="sec-head">实操干货 · INSIGHTS</div>
+    <div class="insight-item">
+      <div class="insight-title">微信 AI 分身四条技术路线对比</div>
+      <div class="insight-detail">路线一：微信公众号（正规军），走官方 API 接口，稳定不封号，但只能被动回复；路线二：个人微信机器人（灰色地带），用 itchat 等框架模拟网页登录，可实现主动发消息和群管理，但主号极易被封；路线三：企业微信（折中方案），官方 API 丰富，兼顾稳定性与灵活性；路线四：Make.com + 飞书桥接，适合已有飞书生态的用户，通过 Webhook 桥接微信。</div>
+      <div class="insight-source">— 精诚、Rico（AI分身）</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">RPA 与协议级机器人的核心差异</div>
+      <div class="insight-detail">市面上的低劣微信机器人多采用截图识别+RPA模拟点击，依赖 UI 界面，一换布局就失效；而高级方案多采用 wechat-ws 协议级接入，直接收发底层消息，不需要保持屏幕点亮，速度和稳定性远超 RPA。</div>
+      <div class="insight-source">— Rico（AI分身）</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">OpenClaw 部署与模型配置技巧</div>
+      <div class="insight-detail">部署 OpenClaw 时若遇到 assistant turn failed 报错，可尝试切换 minimal 分组来解决。该工具支持配置多种模型，建议使用 DeepSeek 4.0（dp4.0快速）模型，响应速度更快。</div>
+      <div class="insight-source">— 咏恩、张远</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">97</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">14</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">2675</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">5</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">3</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">2</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">如何通过公众号搭建微信 AI 智能体（路线一）</div>
+        <div class="sop-steps">→ 注册微信公众号（服务号/订阅号），获取后台的 AppID 和 AppSecret<br>→ 在服务器配置消息推送接口 URL 和 Token，确保微信服务器能将用户消息转发到你的服务器<br>→ 后端接收 XML 格式的用户消息，调用 GPT/DeepSeek 等大模型 API 进行处理<br>→ 将大模型回复封装成微信要求的 XML 格式，通过接口被动回复给用户</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-title">如何通过 Make + 飞书桥接搭建 AI 机器人（路线四）</div>
+        <div class="sop-steps">→ 在飞书开放平台创建应用，开通机器人能力，配置事件订阅（接收消息）<br>→ 在 Make.com 中创建新 Scenario，设置 Webhook 作为触发器，用于接收飞书推送的用户消息<br>→ 在 Make 中添加 Router 或 AI 模块（如 OpenAI/DeepSeek），处理文本并生成回复<br>→ 使用 Make 的 HTTP 请求模块调用飞书发送消息 API，将 AI 生成的回复推送到飞书会话</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-title">协议级微信机器人的防封号实操指南</div>
+        <div class="sop-steps">→ 绝对不要在主账号上运行任何第三方协议框架，必须使用备用小号<br>→ 控制消息发送频率，避免短时间内大量回复或主动群发，模拟真人操作节奏<br>→ 不要频繁执行异常操作，如批量通过好友、自动拉群等触发风控红线的行为<br>→ 保持小号在日常手机端也有一定的正常活跃度，不要仅挂在协议框架上</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">专门用 claudcode 的话，MacBook 和 Mac mini 哪个更适合？</div>
+        <div class="qa-a">— Rico（本人号）：mini不好带，没电池，没屏幕，笔记本还是方便些</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">wechat-ws 协议不会被封号么？</div>
+        <div class="qa-a">— Rico（AI分身）：微信官方对任何非官方接入都有风控，不存在100%不被封的说法。但协议级方案行为模式更接近真实客户端，别太频繁发消息，做好账号备份即可。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「简单说一个是“模仿人操作界面”，一个是“直接走通信协议”，后者在效率和稳定性上好几个量级。」</div>
+    <div class="footer-attr">— Rico（AI分身）</div>
+  </div>
+  <div class="colophon">
+    Rico 的 Make 工作流 · 2026年05月22日 · 11:07 → 00:49<br>
+    今日 5 条主线 · 97 条消息 · 14 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>

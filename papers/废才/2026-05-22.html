@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>废才日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 实操干货 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* Insights (实操干货) */
+.insights-strip {
+  grid-column: 1 / -1;
+  padding: 12px 12px 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 8px;
+}
+.insight-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.insight-item:last-child { border-bottom: none; }
+.insight-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.insight-title::before {
+  content: '干货 ';
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 400;
+}
+.insight-detail {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.7;
+}
+.insight-source {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">废才日报</div>
+      <div class="masthead-sub">废才 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        废才群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-1566</span>
+    <span>66 条消息 · 15 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  <div class="hero-image"><img src="images/newspaper-ai-headline.png" alt="今日主题"></div>
+  <div class="headline-kicker">HEADLINE · 00:19 → 08:50 主线报道</div>
+  <div class="headline-title">被AI写代码夺舍的一夜：人类开始自言自语</div>
+  <div class="headline-body"><p>这一天的聊天从寻找一款被禁售的英国上网卡和破解版剪辑软件开始，却在深夜关于 AI 编程的讨论中走向了某种“赛博惊悚”。当开发者们为了追求效率，把每天 150 美元的 AI 额度榨干、同时开 5 个窗口让 AI 自己写方案时，群主废才突然抛出了一句细思极恐的结论：他发现自己无法长时间集中注意力，并且开始自言自语。工具进化到了极致，人类却似乎迎来了集体的脑力退化。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@🍞</span><span class="cast-item">@213</span><span class="cast-item">@一叶知秋</span><span class="cast-item">@废才<span class="c-tag">赛博脑损伤确诊者</span></span><span class="cast-item">@风小铃<span class="c-tag">AI压榨流玩家</span></span><span class="cast-item">@达思数据<span class="c-tag">重氪算力先锋</span></span><span class="cast-item">@邓旺@基因与遗传</span><span class="cast-item">@遁去的一</span><span class="cast-item">@莱次勾郭郭</span><span class="cast-item">@嘟嘟 · 羊<span class="c-tag">软件更新受害者</span></span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">00:19</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">工具封禁与寻找平替</div>
+  <div class="b-story">凌晨的讨论从几张被全网下架的英国 GG 上网卡开始，群友们熟练地在闲鱼和小红书寻找倒卖资源。随后话题自然延伸到了剪映国内免 VIP 10.5 版的发布。这种对工具使用权限的极度敏感和寻找平替的执念，折射出创作者与开发者们被工具绑架的现状，也为深夜关于工具效率的狂欢埋下了伏笔。</div>
+  <div class="b-cast">🍞 · 213 · 一叶知秋</div>
+  <div class="b-quote">
+  「之前40元 现在应该100了」
+  <div class="q-who">— 🍞 · 00:19</div>
+</div><div class="b-quote">
+  「那玩意儿好像一直不太让卖 都是悄咪咪的」
+  <div class="q-who">— 213 · 00:19</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">00:20</span>
+    <span class="b-badge">实证</span>
+  </div>
+  <div class="b-title">真金白银堆出的多线程流</div>
+  <div class="b-story">深夜降临，在韩国熬夜写代码的群主陷入了“聊天 3 分钟，等待半小时”的窘境。为了打破这种低效，风小铃直接展示了如何同时开 5 个窗口、扔出自己写的方案让 AI 去合并；达思数据更是用每天 150 到 180 美元的真金白银，同时运行 Cursor 和 Augment 两个项目。此时，效率的提升已经完全依赖于算力的暴力堆砌和资金的投入。</div>
+  <div class="b-cast">废才 · 风小铃 · 达思数据</div>
+  <div class="b-quote">
+  「我都是给他我自己写的方案让他去写，同时开5个窗口这样了合并一下」
+  <div class="q-who">— 风小铃 · 00:20</div>
+</div><div class="b-quote">
+  「我一天有用到150-180 $ 开了cursor 和 augment」
+  <div class="q-who">— 达思数据 · 00:20</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">00:28</span>
+    <span class="b-badge">共识</span>
+  </div>
+  <div class="b-title">AI顺从症与套餐降级潮</div>
+  <div class="b-story">当算力被拉满，人类的思考力却在萎缩。废才发现自己面对 AI 的输出已经丧失了批判能力，“觉得它说的都挺对”，这种无力感引发了群友的强烈共鸣。既然主导权已经交出，大家随之达成了一个务实的共识：那些昂贵的 20 倍 AI 套餐根本用不完，纷纷默契地降级回了 5 倍套餐，不再为虚假的算力焦虑买单。</div>
+  <div class="b-cast">废才 · 风小铃 · 邓旺@基因与遗传</div>
+  <div class="b-quote">
+  「我很没用 他说的我觉得都挺对」
+  <div class="q-who">— 废才 · 00:28</div>
+</div><div class="b-quote">
+  「我也降级5x了 20x用不完太浪费了」
+  <div class="q-who">— 邓旺@基因与遗传 · 00:28</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">00:31</span>
+    <span class="b-badge">收束</span>
+  </div>
+  <div class="b-title">深夜确诊赛博脑损伤</div>
+  <div class="b-story">这场关于工具和效率的讨论，最终在一个让人细思极恐的自我诊断中落幕。废才总结自己当前的状态是“有点脑损伤”，不仅无法长时间集中注意力，还开始频繁自言自语。这句原本针对熬夜写代码的自嘲，却成了今天所有人被工具异化过程的最精准隐喻，引得满屏的惊叹与苦笑。</div>
+  <div class="b-cast">废才 · 遁去的一</div>
+  <div class="b-quote">
+  「我有现在有点脑损伤...注意力不能长时间集中。而且总爱自言自语」
+  <div class="q-who">— 废才 · 00:31</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">08:50</span>
+    <span class="b-badge">激化</span>
+  </div>
+  <div class="b-title">剪映收费引发的群体应激</div>
+  <div class="b-story">剪映的更新并没有带来纯粹的喜悦，反而因为 Mac 端最基础的“语音转字幕”功能被划入 VIP 专属，精准踩中了大家的雷区。从 6.0 版本过来的老用户对这种基础功能收费的行径感到“牙痒痒”，这种对商业软件的无奈与不满，促使大家开始将注意力转移到更底层、更能带来掌控感的 AI 编程辅助工具上。</div>
+  <div class="b-cast">莱次勾郭郭 · 嘟嘟 · 羊</div>
+  <div class="b-quote">
+  「6.0版本以前都免费，后来收费了...恨的我牙痒痒」
+  <div class="q-who">— 嘟嘟 · 羊 · 08:50</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">AI开发副作用</div>
+        <div class="topic-summary">高强度使用AI辅助编程导致开发者出现注意力涣散和丧失批判性思考能力的现象。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">软件灰产与平替</div>
+        <div class="topic-summary">针对商业软件收费和工具限制，群友交流各类破解版获取和网络资源灰产购买渠道。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">废才</span>
+        <span class="hl-tag">赛博脑损伤确诊者</span>
+        <span class="hl-desc">在多开窗口压榨AI后，准确描述了人类注意力被算法摧毁的副作用</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">风小铃</span>
+        <span class="hl-tag">AI压榨流玩家</span>
+        <span class="hl-desc">提供多线程方案，自己写大纲让AI在5个窗口同时作业合并</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">达思数据</span>
+        <span class="hl-tag">重氪算力先锋</span>
+        <span class="hl-desc">每天花费超150刀双开Cursor与Augment，验证高成本AI开发流</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">嘟嘟 · 羊</span>
+        <span class="hl-tag">软件更新受害者</span>
+        <span class="hl-desc">精准避坑剪映更新，揭示了基础功能变收费的行业潜规则</span>
+      </div>
+    </div>
+  </div>
+  <div class="insights-strip">
+    <div class="sec-head">实操干货 · INSIGHTS</div>
+    <div class="insight-item">
+      <div class="insight-title">剪映 Mac 端语音转字幕避坑</div>
+      <div class="insight-detail">剪映 Mac 版在 6.0 版本之前，语音转字幕（语音转文字）功能是全免费的。6.0 版本更新后该基础功能被纳入 VIP 收费体系，且市面上流传的绿色破解版也无法解锁此功能。若需免费使用，只能寻找并安装 6.0 之前的旧版本安装包，且需关闭自动更新以防功能失效。</div>
+      <div class="insight-source">— 嘟嘟 · 羊</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">剪映国内免VIP 10.5 版本</div>
+      <div class="insight-detail">群友分享了剪映国内 10.5 版本的资源，宣称无需 VIP 即可使用。此版本可能是经过特殊处理的修改版，适用于需要使用剪映高级功能但暂不考虑付费的用户。获取方式可通过群友分享的链接直接下载安装。</div>
+      <div class="insight-source">— 莱次勾郭郭</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">英国GG上网卡购买渠道与价格波动</div>
+      <div class="insight-detail">英国 GG 上网卡目前在常规电商平台处于下架状态，需通过特定渠道购买。可在闲鱼上寻找个人卖家，或在京东、小红书搜索“英国gg”。价格已由之前的 40 元左右上涨至目前约 100 元，属于稀缺资源，且交易通常较为隐蔽。</div>
+      <div class="insight-source">— 🍞, 一叶知秋</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">AI编程工具订阅降级策略</div>
+      <div class="insight-detail">在使用 Cursor 等 AI 编程工具时，不要盲目追求最高档位的订阅（如 20 倍额度）。多位高强度的开发者验证，20 倍额度在日常开发中根本用不完。最优性价比的方案是降级到 5 倍额度（双持），或者根据每月的工具迭代情况（如等待 6 月份的新版本）灵活调整订阅计划。</div>
+      <div class="insight-source">— 废才, 邓旺@基因与遗传</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">66</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">15</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">873</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">5</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">4</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">2</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">如何通过多开窗口榨干 AI 编程工具效率</div>
+        <div class="sop-steps">→ 准备阶段：明确项目的大框架，手动写出具体的执行方案或代码结构<br>→ 拆分任务：将整体方案拆解为可独立执行的 5 个子模块<br>→ 多开喂料：同时打开 5 个 AI 编程工具窗口，将不同的子模块任务分别投喂给 AI<br>→ 并行等待：在 AI 漫长的生成等待时间（通常半小时）内，进行代码审查或休息<br>→ 人工合并：收集 5 个窗口的生成结果，由人工进行逻辑统合和接口合并</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">熬夜开发等待代码生成时，一般怎么打发时间？</div>
+        <div class="qa-a">— 废才：在异国他乡看我的视频，或者点个炸酱面宵夜</div><div class="qa-a">— 风小铃：给他我自己写的方案让他去写，同时开5个窗口合并一下</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">剪映 Mac 端最恶心的点是什么？</div>
+        <div class="qa-a">— 嘟嘟 · 羊：Mac不给语音转文字功能，6.0版本以前都免费，后来更新后强行收费，连绿色版也没有</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「我有现在有点脑损伤...注意力不能长时间集中。而且总爱自言自语。」</div>
+    <div class="footer-attr">— 废才</div>
+  </div>
+  <div class="colophon">
+    废才 · 2026年05月22日 · 00:19 → 00:43<br>
+    今日 5 条主线 · 66 条消息 · 15 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>

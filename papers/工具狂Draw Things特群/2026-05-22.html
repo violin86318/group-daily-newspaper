@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具狂Draw Things特群日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 实操干货 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* Insights (实操干货) */
+.insights-strip {
+  grid-column: 1 / -1;
+  padding: 12px 12px 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 8px;
+}
+.insight-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.insight-item:last-child { border-bottom: none; }
+.insight-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.insight-title::before {
+  content: '干货 ';
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 400;
+}
+.insight-detail {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.7;
+}
+.insight-source {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">工具狂Draw Things特群日报</div>
+      <div class="masthead-sub">工具狂DRAW THINGS特群 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        工具狂Draw Things特群群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-31686</span>
+    <span>686 条消息 · 31 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  
+  <div class="headline-kicker">HEADLINE · 09:06 → 12:32 主线报道</div>
+  <div class="headline-title">Draw Things逆袭战：Mac本地出图凭啥</div>
+  <div class="headline-body"><p>一场由电脑发热引发的求助，意外演变成了 Draw Things (DT) 对阵 ComfyUI 的性能实测。当群友找出拖慢速度的「采样器」真凶后，DT 在 Mac 上的生图速度直接碾压了传统显卡。随后，M5 Max 的本地跑图实测和 122b 大模型的惊人表现，彻底点燃了群友对「Mac 本地 AI 自动化」的终极幻想。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@早睡早起</span><span class="cast-item">@Shiyucheng<span class="c-tag">较真测试员</span></span><span class="cast-item">@追光<span class="c-tag">硬核布道者</span></span><span class="cast-item">@VOG</span><span class="cast-item">@凉白开，工作忙，急事请语音<span class="c-tag">顶配先锋</span></span><span class="cast-item">@吴振宇</span><span class="cast-item">@Air -</span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">09:06</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">发热疑云与画质焦虑</div>
+  <div class="b-story">早晨的群聊带着一丝硬件焦虑开始。有人担心 Draw Things 把电脑风扇干爆了，有人抱怨同样的 SeedVR2 放大模型，在 DT 上的效果远不如 ComfyUI。这种「本地端不好用」的负面情绪，把群友逼到了准备用老款 2080s 显卡做对比的境地，一场关于软件底层的探究由此展开。</div>
+  <div class="b-cast">早睡早起 · Shiyucheng · 追光</div>
+  <div class="b-quote">
+  「响的时候摸了下底下 烫手」
+  <div class="q-who">— 早睡早起 · 09:06</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">09:36</span>
+    <span class="b-badge">转折</span>
+  </div>
+  <div class="b-title">揪出采样器真凶</div>
+  <div class="b-story">在群主甩出底层逻辑（DT 和 ComfyUI 只是界面，底层一样）后，绝望的群友开始逐项比对参数，最终发现导致画质差异的罪魁祸首竟然是「采样器」。纠正参数后，测试结果迎来了惊天大逆转：原本以为弱势的 Mac M 芯片，用 DT 跑同样的图只需 16 秒，而公司的 2080s 显卡在 ComfyUI 上却要苦熬 140 秒。这场实测彻底洗刷了 DT 的「冤屈」。</div>
+  <div class="b-cast">Shiyucheng · VOG · 追光</div>
+  <div class="b-quote">
+  「我靠。。原来是采样器不一样，结果不一样」
+  <div class="q-who">— Shiyucheng · 09:36</div>
+</div><div class="b-quote">
+  「c上140秒，dt上16秒」
+  <div class="q-who">— Shiyucheng · 09:36</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">10:44</span>
+    <span class="b-badge">实证</span>
+  </div>
+  <div class="b-title">122b大模型本地狂飙</div>
+  <div class="b-story">性能焦虑解除后，群友的胆子大了起来，直接在本地跑起了 122b 级别的无审查大模型。原本以为会卡死，结果运行速度远超预期。这场实测不仅证明了本地大模型的可用性，更引出了关于 AI 硬件核心的硬核科普：内存带宽才是决定生图速度的绝对瓶颈，而非单纯的芯片代际。</div>
+  <div class="b-cast">凉白开，工作忙，急事请语音 · 吴振宇 · 追光</div>
+  <div class="b-quote">
+  「让我惊喜的是122b的速度，完全可用」
+  <div class="q-who">— 凉白开，工作忙，急事请语音 · 10:44</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">12:08</span>
+    <span class="b-badge">激化</span>
+  </div>
+  <div class="b-title">M5 Max 极限性能测争议</div>
+  <div class="b-story">拥有顶配 M5 Max 的群友加入了战局，实测 Flux2 9b 跑 1024 尺寸仅需 13 秒。但讨论深入后发现了一个反直觉的「坑」：在 M5 系列芯片上开启 DT 官方的计算加速反而会变慢。这一发现打破了「无脑开加速」的固有认知，也印证了 DT 对苹果各代硬件针对性优化的极致颗粒度。</div>
+  <div class="b-cast">凉白开，工作忙，急事请语音 · 追光 · Air -</div>
+  <div class="b-quote">
+  「9b 4步，1024*1024 比5060ti慢」
+  <div class="q-who">— 凉白开，工作忙，急事请语音 · 12:08</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">12:32</span>
+    <span class="b-badge">落地</span>
+  </div>
+  <div class="b-title">本地AI全自动工作流现世</div>
+  <div class="b-story">速度瓶颈被彻底突破后，讨论自然升维：既然跑一张图只要十几秒，Mac 完全可以作为一台全自动 AI 服务器。群主顺势抛出了正在内测的终极方案：通过 Hermes 的 CLI 脚本调用 DT，实现自动监控文件夹并批量处理（换脸、扩图、学动作）。一天的硬件性能探究，最终落脚于一个彻底解放双手的生产力工具构想。</div>
+  <div class="b-cast">追光 · 凉白开，工作忙，急事请语音</div>
+  <div class="b-quote">
+  「感谢群主啊，让我知道这玩意能开cli，这不是agent先天圣体么」
+  <div class="q-who">— 凉白开，工作忙，急事请语音 · 12:32</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">Mac本地AI性能实录</div>
+        <div class="topic-summary">M系列芯片在DT上的表现碾压老款显卡，内存带宽成决定性因素。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">AI自动化工作流构建</div>
+        <div class="topic-summary">结合Hermes与DT的CLI，Mac可实现自动监控文件夹的批量AI处理。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">追光</span>
+        <span class="hl-tag">硬核布道者</span>
+        <span class="hl-desc">用底层逻辑和实测数据打破 DT 不如 ComfyUI 的偏见</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">Shiyucheng</span>
+        <span class="hl-tag">较真测试员</span>
+        <span class="hl-desc">揪出采样器差异，完成 16秒 vs 140秒的逆转实测</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">凉白开，工作忙，急事请语音</span>
+        <span class="hl-tag">顶配先锋</span>
+        <span class="hl-desc">提供 M5 Max 实测数据，挖掘 122b 大模型本地潜力</span>
+      </div>
+    </div>
+  </div>
+  <div class="insights-strip">
+    <div class="sec-head">实操干货 · INSIGHTS</div>
+    <div class="insight-item">
+      <div class="insight-title">Draw Things 本地放大极速配置法</div>
+      <div class="insight-detail">使用 SeedVR2 模型在 DT 中做高清放大，无需繁琐操作。选择 seedvr2_7b_i8x.ckpt 模型，将采样步数（Steps）设为 1，Guidance Scale 设为 1，Shift 设为 3，选择合适的放大倍率（如 2x），出图快且质量与 ComfyUI 无异。</div>
+      <div class="insight-source">— VOG</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">Mac 跑 DT 的防发热与内存优化</div>
+      <div class="insight-detail">使用 Draw Things 时无需担心 Mac 发热烫手，只要保证笔记本两侧进风口和屏幕后方出风口留空即可。如果内存有限（如 16G），优先使用 768 或 1024 的画幅，避免直接画大幅面；运行大模型时，开启 KV 量化（如 Q4）可节省约 4 倍内存。</div>
+      <div class="insight-source">— 追光</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">M 系列芯片的 AI 带宽玄学</div>
+      <div class="insight-detail">AI 生图速度不完全依赖最新芯片。内存带宽是核心瓶颈（如 M2 Ultra 拥有 800GB 带宽，至今仍是神级存在）。特别注意：M5 系列芯片在 Draw Things 中不要开启性能加速，实测开启后单张生图反而会变慢 1-3 秒。</div>
+      <div class="insight-source">— 追光, 吴振宇</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">686</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">31</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">11417</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">5</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">3</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">2</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">如何使用 SeedVR2 在 Draw Things 中实现一步高清放大</div>
+        <div class="sop-steps">→ 在模型选择中加载 'seedvr2_7b_i8x.ckpt'（或对应 3b/7b 模型）。<br>→ 在参数设置区，将 Steps（步数）设置为 1，Guidance Scale 设置为 1，Shift 设置为 3。<br>→ 根据需求直接选择放大倍率（如 2x 或 4x），点击生成即可快速完成。</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-title">如何避免 Draw Things 在 Mac 上过度发热</div>
+        <div class="sop-steps">→ 物理环境：确保 Mac 的俩侧（进风口）和屏幕后侧（出风口）没有遮挡物。<br>→ 画幅控制：尽量控制在 768 或 1024 的画幅以内（画幅增加一倍，时长增加近两倍）。<br>→ 内存优化：运行大模型时做好 KV 量化，选择 Q4 选项以节省内存和计算压力。</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">Draw Things 能调用闭源模型 API 吗？如果用 GPT 出图怎么配合？</div>
+        <div class="qa-a">— 追光：不能直接调用闭源 API，但可以直接使用 DT 官方的云服务器。最优方案是把闭源网页出图当做生成起点，再把图片导入本地的 DT 当作 PS 来进行局部重绘或修改，这样能最大化利用两者的优势。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">M5 系列芯片在 Draw Things 里需要开启专门的计算加速选项吗？</div>
+        <div class="qa-a">— Shiyucheng：不需要，介绍和实测都表明，M5 系列开了加速反而会变慢（大约慢 3 秒）。</div><div class="qa-a">— 追光：DT 会根据 MAC 的每次升级、硬件特性和 fp8 支持随时跟进底层优化，有些选项对特定芯片是负优化。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「DT 是根据苹果的硬件架构来做的，速度快、占用内存低，这就是它作为先天圣体的优势。」</div>
+    <div class="footer-attr">— 追光</div>
+  </div>
+  <div class="colophon">
+    工具狂Draw Things特群 · 2026年05月22日 · 08:49 → 04:35<br>
+    今日 5 条主线 · 686 条消息 · 31 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>

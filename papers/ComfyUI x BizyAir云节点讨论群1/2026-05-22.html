@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComfyUI x BizyAir云节点讨论群1日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">ComfyUI x BizyAir云节点讨论群1日报</div>
+      <div class="masthead-sub">COMFYUI X BIZYAIR云节点讨论群1 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        ComfyUI x BizyAir云节点讨论群1群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-525</span>
+    <span>25 条消息 · 5 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  
+  <div class="headline-kicker">HEADLINE · 14:11 → 20:38 主线报道</div>
+  <div class="headline-title">从动效打磨到开源首发：严波的技术指路</div>
+  <div class="headline-body"><p>半哥的一段 UI 动效展示引发了严波的关注，随后的技术指导意外牵扯出前端动画库与多媒体组装插件的实用探讨。与此同时，DeepSeek 的天价融资新闻让群友感叹 AI 行业的狂飙突进，而晚间开源的 LongCat 模型恰好印证了这种从高拟真到真可用的技术演进。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@半哥 Ai<span class="c-tag">探路者</span></span><span class="cast-item">@严波 - 为霞尚满天<span class="c-tag">导师与布道者</span></span><span class="cast-item">@Ganzy</span><span class="cast-item">@Mr.Z<span class="c-tag">工具捕手</span></span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">14:11</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">动效打磨与行业狂飙</div>
+  <div class="b-story">一段 workbuddy 的演示视频抛出了今天技术探讨的引子。严波在肯定作品的同时指出动效仍有提升空间，并借由 DeepSeek 百亿美元融资的新闻感慨大模型公司正以十倍速狂奔，将具体的作品反馈拔高到了对整个 AI 行业演进速度的注视。</div>
+  <div class="b-cast">半哥 Ai · 严波 - 为霞尚满天</div>
+  <div class="b-quote">
+  「现在这些大模型公司，一年走人家十年的历程。」
+  <div class="q-who">— 严波 - 为霞尚满天 · 14:11</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">17:59</span>
+    <span class="b-badge">实证</span>
+  </div>
+  <div class="b-title">自建接口破局图片传参</div>
+  <div class="b-story">面对 BizyAir 模型服务无法直接使用本地图片 base64 编码的普遍痛点，严波给出了硬核解法。他没有停留在抱怨层面，而是直接展示了自己专门编写的用于上传 BizyAir 图片的接口，为群友处理云端节点图片格式问题提供了确定的降维打击方案。</div>
+  <div class="b-cast">Ganzy · 严波 - 为霞尚满天</div>
+  <div class="b-quote">
+  「对，自己做了个接口，专门传 bizyair 图。」
+  <div class="q-who">— 严波 - 为霞尚满天 · 17:59</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">18:30</span>
+    <span class="b-badge">转折</span>
+  </div>
+  <div class="b-title">指路 GSAP 填补动效空白</div>
+  <div class="b-story">技术指导在傍晚迎来了关键转折。为了解决半哥视频动效不够丰富的痛点，严波直接推荐了 GSAP 官网及 Web 动画效果库。这标志着讨论从泛泛的视觉评价，正式下沉到了前端专业工具的引入，为后续的多媒体组装讨论铺平了道路。</div>
+  <div class="b-cast">严波 - 为霞尚满天 · 半哥 Ai</div>
+  <div class="b-quote">
+  「web 动画效果 这个库真的不错」
+  <div class="q-who">— 严波 - 为霞尚满天 · 18:30</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">19:28</span>
+    <span class="b-badge">落地</span>
+  </div>
+  <div class="b-title">提效工具库的接力推荐</div>
+  <div class="b-story">在 GSAP 的基础上，Mr.Z 紧跟步伐补足了工具链条的另一半。他提到了 codex 上的 Hyperframes 插件具备图文音视频组装功能，将严波指出的动画优化方向，具象化为一套包含素材编排在内的完整多媒体组装工作流。</div>
+  <div class="b-cast">Mr.Z</div>
+  <div class="b-quote">
+  「codex上的Hyperframes插件有这个功能，图文音视频组装」
+  <div class="q-who">— Mr.Z · 19:28</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">20:38</span>
+    <span class="b-badge">回响</span>
+  </div>
+  <div class="b-title">前沿视频模型开源呼应演进</div>
+  <div class="b-story">晚间，严波分享了 LongCat-Video-Avatar 1.5 开源的消息，巧妙地为今天的讨论画上句号。这一从高拟真走向真可用的模型发布，不仅呼应了下午大模型十倍速发展的行业感慨，也为群友在动效和视频组装上的探索提供了新的底层引擎。</div>
+  <div class="b-cast">严波 - 为霞尚满天</div>
+  <div class="b-quote">
+  「从高拟真到真可用，LongCat-Video-Avatar 1.5 正式开源」
+  <div class="q-who">— 严波 - 为霞尚满天 · 20:38</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">UI动效打磨</div>
+        <div class="topic-summary">围绕前端动效的优化，引申出 GSAP 等专业 Web 动画库的推荐与探讨。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">AI 演进速度</div>
+        <div class="topic-summary">由 DeepSeek 巨额融资引发的对大模型行业狂飙突进速度的集体感慨。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">严波 - 为霞尚满天</span>
+        <span class="hl-tag">导师与布道者</span>
+        <span class="hl-desc">从具体作品反馈到工具引路，输出硬核接口与前沿动态</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">半哥 Ai</span>
+        <span class="hl-tag">探路者</span>
+        <span class="hl-desc">抛出初始视频作品，引发后续一连串技术点拨</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">Mr.Z</span>
+        <span class="hl-tag">工具捕手</span>
+        <span class="hl-desc">精准捕捉并补充实用的多媒体组装插件</span>
+      </div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">25</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">5</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">658</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">5</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">3</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">1</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">BizyAir 本地图片处理方案</div>
+        <div class="sop-steps">→ 识别问题：确认模型服务无法使用本地图片 base64<br>→ 基础思路：将图片上传至 OSS 转换为 URL 格式<br>→ 进阶方案：自建专属 API 接口，实现图片的自动化上传与格式转换</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">BizyAir 模型服务中无法使用本地图片的 base64 编码文件格式怎么处理？</div>
+        <div class="qa-a">— 严波 - 为霞尚满天：好像都是上传 OSS 变成 URL，我自己做了个接口专门传 BizyAir 图。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「现在这些大模型公司，一年走人家十年的历程。」</div>
+    <div class="footer-attr">— 严波 - 为霞尚满天</div>
+  </div>
+  <div class="colophon">
+    ComfyUI x BizyAir云节点讨论群1 · 2026年05月22日 · 12:02 → 20:39<br>
+    今日 5 条主线 · 25 条消息 · 5 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>

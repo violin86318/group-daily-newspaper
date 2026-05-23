@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM应用开发交流群日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 实操干货 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* Insights (实操干货) */
+.insights-strip {
+  grid-column: 1 / -1;
+  padding: 12px 12px 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 8px;
+}
+.insight-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.insight-item:last-child { border-bottom: none; }
+.insight-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.insight-title::before {
+  content: '干货 ';
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 400;
+}
+.insight-detail {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.7;
+}
+.insight-source {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">LLM应用开发交流群日报</div>
+      <div class="masthead-sub">LLM应用开发交流群 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        LLM应用开发交流群群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-42454</span>
+    <span>454 条消息 · 42 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  
+  <div class="headline-kicker">HEADLINE · 08:45 → 14:40 主线报道</div>
+  <div class="headline-title">扔掉复杂技能树，这群人给Codex开出极简药方</div>
+  <div class="headline-body"><p>从冗余的外部插件到极简的原生信任，群友在一天内把 Codex 的工作流彻底剥茧抽丝。所有人最终收敛于同一个结论：一个需求澄清提示词加上有边界的子智能体拆解，足以应对日常开发。但当大家为效率狂欢时，一段关于长期依赖 AI 导致丧失自信的独白，把这场技术讨论推向了更深层的自我审视。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@void空山<span class="c-tag">冷眼审视者</span></span><span class="cast-item">@十点钟就睡</span><span class="cast-item">@只有你不在的a10<span class="c-tag">先锋破局者</span></span><span class="cast-item">@张凯翔</span><span class="cast-item">@胡飞</span><span class="cast-item">@polong</span><span class="cast-item">@刚刚</span><span class="cast-item">@既寿永昌办事处<span class="c-tag">情绪引爆点</span></span><span class="cast-item">@Arthas</span><span class="cast-item">@浮小云<span class="c-tag">灵魂发问者</span></span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">08:45</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">极简主义原生派登场</div>
+  <div class="b-story">清晨的讨论由一句对复杂插件的否定开场。在系统架构足够清晰的前提下，各种花哨的 skills 被判定为多余。这一反共识的论断迅速得到了呼应，两人共同确立了「纯原生能力」的基调，为后续剥离冗余工具的讨论埋下伏笔。</div>
+  <div class="b-cast">void空山 · 十点钟就睡</div>
+  <div class="b-quote">
+  「如果系统本身架构很清晰，规范，什么鸟skills都不需要，codex本身就能干的很好」
+  <div class="q-who">— void空山 · 08:45</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">09:28</span>
+    <span class="b-badge">共识</span>
+  </div>
+  <div class="b-title">工具收敛于需求澄清</div>
+  <div class="b-story">随着更多开发者加入，曾经被认为必须的 write-plan 步骤被彻底推翻。原因在于上下文窗口的扩大让大部分需求能在单次对话中完成。讨论最终收敛到一个极其克制的最佳实践：仅用 grill-me 提示词完成需求澄清，随后交由子智能体执行验收。长周期的接力开发模式被宣告终结。</div>
+  <div class="b-cast">只有你不在的a10 · 张凯翔 · void空山</div>
+  <div class="b-quote">
+  「不管是多少的工作，100，200，他用subagent一拆，也不影响主干」
+  <div class="q-who">— 只有你不在的a10 · 09:28</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">11:12</span>
+    <span class="b-badge">落地</span>
+  </div>
+  <div class="b-title">大模型可视化的工程化解</div>
+  <div class="b-story">一场关于智能体如何与前端地图联动的求助，让早上的理论探讨遭遇了真实的工程挑战。面对「既要给用户看文本，又要给前端渲染提供结构化数据」的双重需求，群友迅速将抽象问题拆解为具体的传输协议与组件渲染方案，把看似复杂的前沿场景降维成了经典的 WebSocket 通讯问题。</div>
+  <div class="b-cast">胡飞 · polong · 刚刚</div>
+  <div class="b-quote">
+  「模型生成的是给用户看的，前端可视化又需要结构化数据，等于一次问答，需要两套数据」
+  <div class="q-who">— 胡飞 · 11:12</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">13:57</span>
+    <span class="b-badge">激化</span>
+  </div>
+  <div class="b-title">技术人与决策层的认知错位</div>
+  <div class="b-story">午后的情绪突然从理性的工程探讨转向无奈的职场吐槽。起因是高层使用消费级 AI 搜索出的一知半解的结论，轻易否定了专业团队在内网自研的功能。这种脱离一线却掌握评判权的错位，让「让领导强制买一个 Claude 去试试」成为了群里最强烈的呼声，揭示了当前企业内部 AI 落地最棘手的人心阻力。</div>
+  <div class="b-cast">既寿永昌办事处 · Arthas · 刚刚</div>
+  <div class="b-quote">
+  「在高位的人不懂实际情况，知道AI好，但没有判断力」
+  <div class="q-who">— Arthas · 13:57</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">14:40</span>
+    <span class="b-badge">收束</span>
+  </div>
+  <div class="b-title">效率狂欢后的自我怀疑</div>
+  <div class="b-story">临近傍晚，一段长文打破了技术的狂欢。长期完全依赖 AI 编程的人在独立写作时，第一反应竟是将文章复制粘贴给 AI 审查，因为已经无法信任自己的逻辑。这种技术反噬人类主体性的隐秘恐惧，精准击中了群里所有重度用户。「注意精神卫生」这句话被疯狂接龙，成为这一天讨论的黑色幽默式注脚。</div>
+  <div class="b-cast">浮小云 · void空山 · 刚刚</div>
+  <div class="b-quote">
+  「这就是大量使用 AI 的后果，它让你滋生自我怀疑，我已经不太相信自己，更相信 AI 了」
+  <div class="q-who">— 浮小云 · 14:40</div>
+</div><div class="b-quote">
+  「有价值的东西我一般只会要AI看看我还漏了什么，提提思路，不能让AI写，否则自己会变笨」
+  <div class="q-who">— void空山 · 14:40</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">Codex极简流</div>
+        <div class="topic-summary">抛弃复杂技能，仅靠澄清提示词和子智能体拆解完成任务。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">AI落地认知战</div>
+        <div class="topic-summary">技术人与管理层的认知鸿沟成为企业内部推进AI的核心阻力。</div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-title">AI依赖症候群</div>
+        <div class="topic-summary">长期重度使用AI导致对自身判断力产生怀疑，技术反噬主体性。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">只有你不在的a10</span>
+        <span class="hl-tag">先锋破局者</span>
+        <span class="hl-desc">输出极简开发流定论，终结多余工具争议</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">void空山</span>
+        <span class="hl-tag">冷眼审视者</span>
+        <span class="hl-desc">点透AI依赖症，坚守人类主体性底线</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">既寿永昌办事处</span>
+        <span class="hl-tag">情绪引爆点</span>
+        <span class="hl-desc">以职场血泪史点燃技术与管理冲突共鸣</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">浮小云</span>
+        <span class="hl-tag">灵魂发问者</span>
+        <span class="hl-desc">用亲身反思为技术狂欢画上警醒句号</span>
+      </div>
+    </div>
+  </div>
+  <div class="insights-strip">
+    <div class="sec-head">实操干货 · INSIGHTS</div>
+    <div class="insight-item">
+      <div class="insight-title">Codex 极简开发提示词公式</div>
+      <div class="insight-detail">无需复杂的 harness 或 skills，使用 /grill-me 触发深度澄清。公式：/grill-me 我想开发一个[系统名称]系统，主要客户是[目标客户]，目标和主要功能如下，帮我澄清需求细节直至你认为有足够的信息用于下一步研发工作。结尾可补充“保存到哪里”以完成落盘。</div>
+      <div class="insight-source">— void空山</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">大模型输出多端适配方案</div>
+      <div class="insight-detail">当问答同时需要可视化展示与文字阅读时，需拆解为两套数据。大模型底座负责输出结构化 JSON 数据（含经纬度、意图、报表指标），前端通过 WebSocket 或 SSE 长连接接收，匹配解析后驱动地图或图表组件渲染。文字阅读体验可通过前端组件二次排版或另生成文本流实现。</div>
+      <div class="insight-source">— 刚刚, 十点钟就睡</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">RAGFlow 核心版本避坑警告</div>
+      <div class="insight-detail">RAGFlow 0.24.2 至 0.25.5 版本存在严重 Bug，现象为“接口请求无上下文历史”。官方已确认该问题，目前涉及该版本范围的生产环境需警惕，建议暂缓升级或关注官方修复补丁。</div>
+      <div class="insight-source">— 既寿永昌办事处</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">Agent Teams Context 管理原则</div>
+      <div class="insight-detail">构建多 Agent 团队时，主 Agent（main agent）绝对不能挂载外部 RAG 知识库，否则会导致严重的上下文污染（context hold不住）。正确做法是将 RAG 能力仅挂载在专门的子 Agent（subagent）上作为信息检索工具使用。</div>
+      <div class="insight-source">— 只有你不在的a10</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-title">Qwen3.7-Max API 价格与渠道</div>
+      <div class="insight-detail">通义千问 Qwen3.7-Max 已上线阿里云百炼平台。输入价格每百万 Tokens 12元，输出价格每百万 Tokens 36元。官网同步上线为期一个月的限时 5 折优惠活动。Max 级别模型目前未开源。</div>
+      <div class="insight-source">— Jason Zhang</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">454</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">42</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">7789</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">5</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">4</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">2</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">如何使用 Codex 的 grill-me 澄清需求并自动拆解任务</div>
+        <div class="sop-steps">→ 在对话框输入提示词：/grill-me 我想开发一个 [具体系统名] 系统，主要要客户是 [具体画像]，目标和主要功能如下 [简述]，帮我澄清需求细节直至你认为有足够的信息用于下一步研发工作。<br>→ AI 将持续提问约一小时，提供多种技术选型供你选择，并逐步明确实体与关系（类似知识图谱构建）。<br>→ 在最后一轮对话中补充指令：加一句保存到哪里就行（如保存为 docs/requirements.md）。<br>→ 需求落盘后，Codex 会自动将其作为主干，通过 subagent 有边界地拆解代码任务并分发执行，无需人工编写 write-plan。</div>
+      </div>
+      <div class="sop-item">
+        <div class="sop-title">如何实现大模型与前端地图/报表的可视化联动</div>
+        <div class="sop-steps">→ 大模型输出设计：要求模型根据用户意图（如定位北京），输出包含结构化信息的 JSON 数据（如 {"action": "locate", "coordinates": [116.4, 39.9], "intent": "city_intro", "content": "..."}）。<br>→ 通信链路搭建：前端通过 WebSocket (ws) 或 Server-Sent Events (SSE) 建立与后端的长连接，实时接收大模型生成的 JSON 块。<br>→ 前端组件渲染：前端监听 ws/sse 消息，解析 JSON 中的 action 字段。若是地图定位，调用地图组件 API 聚焦坐标；若是图表数据，驱动 ECharts 等库渲染。</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">如何解决大模型同时输出给用户看的文本和给前端渲染的结构化数据的需求冲突？</div>
+        <div class="qa-a">— 刚刚：听起来感觉就是大模型输出结构化数据，然后前端组件渲染就行</div><div class="qa-a">— 十点钟就睡：大模型生成JSON，然后客户端前端渲染出来</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">在 Codex 中使用多智能体团队时，如何避免子智能体之间互相冲突？</div>
+        <div class="qa-a">— 只有你不在的a10：他会拆的，有边界的拆。ai拆的很好，一般不会出现打架的情况</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「有价值的东西我一般只会要AI看看我还漏了什么，提提思路，不能让AI写，否则自己会变笨。」</div>
+    <div class="footer-attr">— void空山</div>
+  </div>
+  <div class="colophon">
+    LLM应用开发交流群 · 2026年05月22日 · 08:45 → 00:19<br>
+    今日 5 条主线 · 454 条消息 · 42 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚢已开营 | Claude Skills实战营日报 · 2026-05-22</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdfcf8;
+  --text: #1a1815;
+  --accent: #b12a2a;
+  --ink: #1f2d4a;
+  --muted: #777;
+  --border: #ccc;
+  --rule: #222;
+}
+
+body {
+  background: #e8e3d5;
+  color: var(--text);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.newspaper {
+  max-width: 920px;
+  margin: 20px auto;
+  background: var(--bg);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+.page {
+  padding: 28px 28px 24px;
+  border-bottom: 4px double var(--border);
+}
+.page:last-child { border-bottom: none; }
+
+.page-num {
+  text-align: right;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══ PAGE 1 — 头版 ═══ */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--rule);
+  margin-bottom: 8px;
+}
+.masthead-left { align-self: end; }
+.masthead-title {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 6px;
+  line-height: 1;
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.masthead-right {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  min-width: 130px;
+  text-align: right;
+  align-self: start;
+}
+.masthead-right .date-big {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+.masthead-right .date-rest {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0 6px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Full-width theme image */
+.hero-image {
+  margin: 0 -28px 10px;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+/* Headline below image */
+.headline-kicker {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.headline-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.headline-body {
+  column-count: 3;
+  column-gap: 22px;
+  column-rule: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Cast strip */
+.cast-strip {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.cast-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-right: 2px;
+}
+.cast-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.cast-item .c-tag {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: #eee;
+  padding: 1px 4px;
+}
+
+/* ═══ PAGE 2 — 简报 ═══ */
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page2-grid .p2col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page2-grid .p2col:last-child { border-right: none; }
+
+.briefing {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing:last-child { border-bottom: none; }
+
+.briefing-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.b-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  white-space: nowrap;
+}
+.b-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  background: var(--rule);
+  color: #fff;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.b-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.b-story {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #444;
+}
+.b-cast {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.b-quote {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: #555;
+  line-height: 1.55;
+}
+.b-quote .q-who {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* ═══ PAGE 3 — 议题 + 人物 ═══ */
+
+.page3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.page3-grid .p3col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page3-grid .p3col:last-child { border-right: none; }
+
+.topic-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.topic-summary {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.hl-item {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hl-item:last-child { border-bottom: none; }
+.hl-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.hl-tag { font-size: 9px; letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.hl-desc { font-size: 12px; color: #666; flex: 1; }
+
+/* ═══ PAGE 4 — 数据 + SOP + Q&A + 尾句 ═══ */
+
+/* Stats at top of page 4 */
+.stat-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.stat-panel .s-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.stat-panel .s-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+.page4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--rule);
+  padding-top: 12px;
+}
+.page4-grid .p4col {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+}
+.page4-grid .p4col:last-child { border-right: none; }
+
+.sop-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sop-item:last-child { border-bottom: none; }
+.sop-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+.sop-steps { font-size: 12px; color: #555; line-height: 1.7; }
+
+.qa-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.qa-q::before { content: 'Q  '; color: var(--accent); }
+.qa-a { font-size: 12px; color: #555; padding: 2px 0 2px 12px; }
+
+/* ── Shared ── */
+
+.sec-head {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 8px;
+}
+
+.footer-block {
+  padding: 14px 0 0;
+  border-top: 2px solid var(--rule);
+  margin-top: 12px;
+  text-align: center;
+}
+.footer-quote-text {
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 4px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-attr { font-size: 11px; color: var(--muted); }
+
+.colophon {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="newspaper">
+<div class="page">
+  <div class="page-num">第 1 版 / 头版</div>
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-title">🚢已开营 | Claude Skills实战营日报</div>
+      <div class="masthead-sub">🚢已开营 | CLAUDE SKILLS实战营 DAILY · GROUP DAILY · LOCAL EDITION</div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-big">22</div>
+      <div class="date-rest">
+        2026年05月<br>
+        周五<br>
+        🚢已开营 | Claude Skills实战营群出版
+      </div>
+    </div>
+  </div>
+  <div class="masthead-bar">
+    <span>ISSN G-1321</span>
+    <span>21 条消息 · 13 人参演</span>
+    <span>今日 4 版</span>
+  </div>
+  
+  <div class="headline-kicker">HEADLINE · 09:55 → 20:08 主线报道</div>
+  <div class="headline-title">GPT充值防坑指南：从代充刺客到土区80元</div>
+  <div class="headline-body"><p>上午sunshine为推荐的第三方野路子渠道致歉，折射出AI工具渠道的极度不稳定。下午Lukky一句求推荐充值平台，意外炸出了群里从89元到179元不等的代充乱象。在黄牛价格乱战之中，Linda子叶和Shani曉珊直接甩出官方平价购买攻略，把一场渠道求生战变成了去中介化的技术普及。</p></div>
+  <div class="cast-strip"><span class="cast-label">CAST</span><span class="cast-item">@sunshine<span class="c-tag">试错排雷员</span></span><span class="cast-item">@yolo</span><span class="cast-item">@Lukky</span><span class="cast-item">@猫咪</span><span class="cast-item">@胡涛</span><span class="cast-item">@A、阿龙，</span><span class="cast-item">@小辉</span><span class="cast-item">@大国 | AI版</span><span class="cast-item">@Linda子叶<span class="c-tag">去中介化先锋</span></span><span class="cast-item">@Shani曉珊<span class="c-tag">底价杀手</span></span></div>
+</div><div class="page">
+  <div class="page-num">第 2 版 / 简报</div>
+  <div class="page2-grid">
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">09:55</span>
+    <span class="b-badge">引子</span>
+  </div>
+  <div class="b-title">野路子渠道的致歉</div>
+  <div class="b-story">sunshine为昨天分享的未核实网站渠道道歉，坦言自己也是抱着试用心态，提醒大家注意甄别。这暴露了AI工具使用中充满不确定性的现状。yolo随即给出直接用官方Claude desktop的稳定平替方案，确立了今天讨论从野路子回归官方的基调。</div>
+  <div class="b-cast">sunshine · yolo</div>
+  <div class="b-quote">
+  「现在变化太快，今天这样哪天也许又变了样。」
+  <div class="q-who">— sunshine · 09:55</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">16:48</span>
+    <span class="b-badge">激化</span>
+  </div>
+  <div class="b-title">代充市场惊现百元差价</div>
+  <div class="b-story">Lukky的一句求助，意外揭开了GPT代充市场的价格黑箱。猫咪抛出代充线索后，胡涛报出的179元与阿龙口中的89元、120元形成了鲜明对比，巨大的价格落差让群友意识到代充市场的水有多深。</div>
+  <div class="b-cast">Lukky · 猫咪 · 胡涛 · A、阿龙，</div>
+  <div class="b-quote">
+  「我咋充值的179」
+  <div class="q-who">— 胡涛 · 16:48</div>
+</div>
+</div>
+    </div>
+    <div class="p2col">
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">18:43</span>
+    <span class="b-badge">转折</span>
+  </div>
+  <div class="b-title">底价曝光，黄牛滤镜碎裂</div>
+  <div class="b-story">小辉抛出官方底价只要140的事实，直接击穿了代充的信息壁垒。大国虽然加入了代充大军标价150元，并解释是为了解决没信用卡的痛点，但群友的关注点已不可逆地转向了如何越过中间商自己动手。</div>
+  <div class="b-cast">小辉 · 大国 | AI版</div>
+  <div class="b-quote">
+  「很多人不是没卡么」
+  <div class="q-who">— 大国 | AI版 · 18:43</div>
+</div>
+</div>
+      <div class="briefing">
+  <div class="briefing-top">
+    <span class="b-time">20:08</span>
+    <span class="b-badge">落地</span>
+  </div>
+  <div class="b-title">终极平替方案浮出水面</div>
+  <div class="b-story">真正的破局点出现在晚上。Linda子叶甩出了沉淀两年的美区苹果礼品卡购买教程，将原本复杂的跨境支付拆解为极简的三步操作。Shani曉珊紧随其后的土区80元更是完成了绝杀，彻底消解了代充存在的意义，群内迅速达成官方渠道最优的共识。</div>
+  <div class="b-cast">Linda子叶 · Shani曉珊</div>
+  <div class="b-quote">
+  「土区80」
+  <div class="q-who">— Shani曉珊 · 20:08</div>
+</div>
+</div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 3 版 / 议题与人物</div>
+  <div class="page3-grid">
+    <div class="p3col">
+      <div class="sec-head">今日议题</div>
+      <div class="topic-item">
+        <div class="topic-title">GPT充值避坑</div>
+        <div class="topic-summary">从代充乱象到美区/土区官方平价渠道的探索，群友自发完成了一次去中介化科普。</div>
+      </div>
+    </div>
+    <div class="p3col">
+      <div class="sec-head">人物索引 · CAST</div>
+      <div class="hl-item">
+        <span class="hl-name">sunshine</span>
+        <span class="hl-tag">试错排雷员</span>
+        <span class="hl-desc">坦诚分享未核实的野路子渠道并致歉</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">Linda子叶</span>
+        <span class="hl-tag">去中介化先锋</span>
+        <span class="hl-desc">用美区礼品卡教程终结了代充讨论</span>
+      </div>
+      <div class="hl-item">
+        <span class="hl-name">Shani曉珊</span>
+        <span class="hl-tag">底价杀手</span>
+        <span class="hl-desc">一句土区80元击穿全场价格防线</span>
+      </div>
+    </div>
+  </div>
+</div><div class="page">
+  <div class="page-num">第 4 版 / 数据与附录</div>
+  <div class="stat-panel">
+    <div><div class="s-num">21</div><div class="s-label">总消息</div></div>
+    <div><div class="s-num">13</div><div class="s-label">发言者</div></div>
+    <div><div class="s-num">572</div><div class="s-label">总字数</div></div>
+    <div><div class="s-num">4</div><div class="s-label">故事节点</div></div>
+    <div><div class="s-num">3</div><div class="s-label">高光人物</div></div>
+    <div><div class="s-num">1</div><div class="s-label">问答</div></div>
+  </div>
+  <div class="page4-grid">
+    <div class="p4col">
+      <div class="sec-head">可复用 SOP</div>
+      <div class="sop-item">
+        <div class="sop-title">iOS用户自行购买GPT Plus指南</div>
+        <div class="sop-steps">→ 苹果手机使用美区或土区Apple ID登陆App Store<br>→ 在支付宝购买对应区域的苹果礼品卡<br>→ 将礼品卡兑换到外区Apple ID账户中<br>→ 直接在App Store内购买订阅官方服务</div>
+      </div>
+    </div>
+    <div class="p4col">
+      <div class="sec-head">群内问答 Q&A</div>
+      <div class="qa-item">
+        <div class="qa-q">GPT Plus代充和自己充值的价格差距有多大？</div>
+        <div class="qa-a">— 小辉：自己充官方只需140，代充从89到179不等看人下菜碟。</div><div class="qa-a">— Shani曉珊：用土区Apple ID自己买只要80元。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-block">
+    <div class="footer-quote-text">「按照以下步骤可以自行直接从官方购买，目前已经这样操作两年多。」</div>
+    <div class="footer-attr">— Linda子叶</div>
+  </div>
+  <div class="colophon">
+    🚢已开营 | Claude Skills实战营 · 2026年05月22日 · 09:55 → 20:18<br>
+    今日 4 条主线 · 21 条消息 · 13 人参演 · 本地出版<br>
+    本期完 · 明日续
+  </div>
+</div>
+</div>
+</body>
+</html>
